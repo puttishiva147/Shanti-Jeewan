@@ -2,7 +2,6 @@ package com.ezflexz.shantijeevan
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
-import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -186,11 +185,10 @@ class FocusReminderActivity : ComponentActivity() {
     }
 
     private fun updatePermissionStatus() {
-        val component = ComponentName(this, FocusAppMonitorService::class.java)
-        val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-            ?.split(':')?.any { it.equals(component.flattenToString(), true) } == true
-        accessStatus.text = if (enabled) "✓ Accessibility is enabled" else "• Accessibility is not enabled"
-        accessStatus.setTextColor(if (enabled) accent else 0xFF9A6333.toInt())
+        // This repository does not currently declare an AccessibilityService.
+        // Avoid reporting a permission as enabled when no monitor service exists.
+        accessStatus.text = "App monitoring service is not configured in this build."
+        accessStatus.setTextColor(0xFF9A6333.toInt())
     }
 
     private fun appButtonText() = "Choose apps  ·  ${selectedPackages.size} selected"
