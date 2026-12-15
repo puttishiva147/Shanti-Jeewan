@@ -1,5 +1,9 @@
 # Shanti Jeewan
 
+<p align="center">
+  <a href="https://shiva-technologies-group.vercel.app/"><img src="https://img.shields.io/badge/Explore%20STG-Official%20Website-C9A96E?style=for-the-badge&labelColor=111111" alt="Explore Shiva Technologies Group" /></a>
+</p>
+
 A private, personal Android app by EZflexz. It automatically switches the phone to Silent when the user enters their saved home area, speaks a customizable reminder at a chosen interval, and restores the previous ringer mode when the user leaves.
 
 ## Current project
